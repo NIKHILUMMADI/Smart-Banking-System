@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bank Login</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="login-body">
+<div class="login-shell">
+    <section class="login-card">
+        <p class="eyebrow">Smart Bank Access</p>
+        <h1>Sign in to continue</h1>
+        <p class="hero-copy">Use the seeded credentials to access the banking dashboard and test customer-friendly workflows.</p>
+
+        <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert error" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/login}" method="post" class="form-grid">
+            <label>
+                Username
+                <input type="text" name="username" placeholder="Enter username" required>
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" placeholder="Enter password" required>
+            </label>
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="demo-credentials">
+            <h3>Demo Credentials</h3>
+            <p th:text="${'Admin: ' + demoAdmin}">Admin</p>
+            <p th:text="${'Customer: ' + demoCustomer}">Customer</p>
+        </div>
+    </section>
+</div>
+</body>
+</html>

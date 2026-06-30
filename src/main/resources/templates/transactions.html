@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Transactions</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page-shell narrow-shell">
+    <section class="panel full-width">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Transaction History</p>
+                <h1 th:text="${'Account ' + accountNumber}">Account</h1>
+            </div>
+            <a class="back-link" th:href="@{/}">Back to Dashboard</a>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Amount</th>
+                <th>Remarks</th>
+                <th>Created At</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="transaction : ${transactions}">
+                <td th:text="${transaction.transactionReference}">Reference</td>
+                <td th:text="${transaction.transactionType}">Type</td>
+                <td th:text="${transaction.fromAccountNumber}">From</td>
+                <td th:text="${transaction.toAccountNumber}">To</td>
+                <td th:text="${'INR ' + #numbers.formatDecimal(transaction.amount, 1, 2)}">INR 0.00</td>
+                <td th:text="${transaction.remarks}">Remarks</td>
+                <td th:text="${transaction.createdAt}">Created At</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(transactions)}">
+                <td colspan="7">No transactions available for this account.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>
